@@ -1,0 +1,50 @@
+# WattWise: FastAPI backend + built React frontend served by nginx.
+#
+# This file is what FINKI RepoRun deploys, so it follows RepoRun's Compose policy: every service
+# declares cpus and mem_limit (total 1.75 CPUs and 1.125 GB, within the 2 CPU / 2 GB team quota),
+# and there are no ports, env_file, labels, restart policies, networks or host paths. Ingress is
+# declared in stack.yml: the frontend service on port 80, with team access.
+#
+# Local use: docker-compose.local.yml adds the host ports and the test tooling.
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up --build -d
+#   (or set COMPOSE_FILE in .env, see .env.example, and run `docker compose up --build -d`)
+#   App: http://localhost:3000   API docs: http://localhost:8010/api/docs
+#
+# No database and no persistent data: the backend image contains the FINKI dataset files
+# (downloaded and checksum-verified at build time, see backend/Dockerfile) and reads them into
+# memory, so no ./.stack-data volume is needed.
+#
+# Environment (RepoRun: stack -> Environment; locally: .env). LITELLM_API_KEY and QWEN_MODEL
+# enable the Qwen model on the VEZILKA LiteLLM gateway; without them, or when the gateway is
+# unavailable, the assistant answers deterministically from the same facts.
+
+services:
+  backend:
+    build: ./backend
+    cpus: 1.5
+    mem_limit: 1g
+    environment:
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
+      LITELLM_BASE_URL: ${LITELLM_BASE_URL:-https://litellm.vezilka.ai/v1}
+      LITELLM_API_KEY: ${LITELLM_API_KEY:-}
+      QWEN_MODEL: ${QWEN_MODEL:-}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-45}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    cpus: 0.25
+    mem_limit: 128m
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

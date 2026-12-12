@@ -1,0 +1,16 @@
+# RepoRun ingress for WattWise (FINKI RepoRun, ajhak workspace).
+#
+# One endpoint: the frontend service (nginx, port 80) serves the React app and proxies /api to
+# the backend over the internal Compose network, so the API needs no endpoint of its own.
+# `access.type: team` is the only type the ajhak workspace allows: the app is reachable only by
+# members of the team signed in to RepoRun, not by the public internet.
+
+version: 1
+
+ingress:
+  - name: app
+    service: frontend
+    port: 80
+    primary: true
+    access:
+      type: team

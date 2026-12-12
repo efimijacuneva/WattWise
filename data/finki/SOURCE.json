@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/eftim-magix/finki-time-series-datasets",
+  "commit": "c342d2c58b69b3c5d37bdcd140ac62e548e7e19d",
+  "prepared_at": "2026-12-12T11:48:24Z",
+  "files": {
+    "day_ahead_prices_hourly.csv.gz": {
+      "source": "datasets/energy-prices/processed/day_ahead_prices_hourly.csv",
+      "source_sha256": "74a03cf7e57c4eca0d226cef401dffed5309564c38ce7f1c855f3c15dd27cd3f",
+      "rows": 104351,
+      "columns": [
+        "timestamp_utc",
+        "price_MK_eur_per_mwh",
+        "price_RS_eur_per_mwh",
+        "price_BG_eur_per_mwh",
+        "price_GR_eur_per_mwh",
+        "price_HU_eur_per_mwh",
+        "price_RO_eur_per_mwh"
+      ],
+      "transformation": "column subset, values unchanged, gzip"
+    },
+    "solarmagix_plants_hourly_energy_per_kwp.csv.gz": {
+      "source": "datasets/solarmagix/processed/pv/normalized/plants_hourly_energy_per_kwp.csv",
+      "source_sha256": "99172f47851fc07a81d582f497d498b878b0f4c29065b754daf94d153019e772",
+      "rows": 70690,
+      "transformation": "unchanged, gzip"
+    },
+    "solarmagix_plants_meta.csv": {
+      "source": "datasets/solarmagix/processed/plants_meta.csv",
+      "source_sha256": "7477ad4d47ca82a9a0814620cd9947d7bd0efbcde01f358cb43c2a06b63f8a70",
+      "transformation": "unchanged"
+    }
+  }
+}

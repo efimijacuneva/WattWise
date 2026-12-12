@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Dark navy foundation */
+  --color-ink-950: #060e1a; /* page */
+  --color-ink-900: #0a1628; /* sidebar */
+  --color-ink-850: #0f1e33; /* cards and chart surface */
+  --color-ink-800: #142742; /* raised controls */
+  --color-ink-700: #1d3150; /* borders */
+  --color-ink-600: #2a4266; /* strong borders, axes */
+
+  /* Status roles (severity badges): always paired with an icon and a label. Chart colors live
+     in components/charts/theme.ts. */
+  --color-status-critical: #dc3c3d;
+  --color-status-serious: #f18a59;
+  --color-status-warning: #fbb315;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink-950 text-slate-200 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal-400;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
+  }
+}
+
+/* Recharts draws its own focus rectangle on click; keyboard focus styles come from the app. */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}

@@ -1,0 +1,62 @@
+# --- Secrets and local configuration ---
+# Real credentials live only in .env, which is never committed; .env.example has placeholders.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Hackathon submission document (uploaded separately; kept locally only) ---
+/SOLUTION.md
+
+# --- RepoRun persistent data (bind-mounted from ./.stack-data/; never committed) ---
+.stack-data/
+
+# --- Data ---
+# Committed: the day-ahead price bundle (Ember, CC BY 4.0), data/finki/SOURCE.json and
+# data/finki/README.md. Not committed: the SolarMagix files, which have no stated redistribution
+# licence (download them with backend/scripts/prepare_finki_data.py, see README.md), and the raw
+# downloads in data/raw/.
+data/finki/solarmagix_*
+data/raw/*
+!data/raw/.gitkeep
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# --- Node / frontend ---
+node_modules/
+*.tsbuildinfo
+*.local
+.vite/
+npm-debug.log*
+
+# --- Logs, local databases and temporary files ---
+*.log
+logs/
+*.sqlite
+*.sqlite3
+*.db
+tmp/
+*.tmp
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
